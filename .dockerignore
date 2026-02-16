@@ -14,4 +14,3 @@ LICENSE
 *.md
 .eslintrc
 vitest.config.ts
-tsconfig.node.json
