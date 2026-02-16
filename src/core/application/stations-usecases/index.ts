@@ -1,4 +1,3 @@
-// core/application/stations-usecases/index.ts
 import type { StationRepository } from "../../infrastructure/station";
 
 export class GetStationsUseCase {

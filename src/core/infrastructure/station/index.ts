@@ -1,4 +1,3 @@
-// core/infrastructure/station/index.ts
 import type { Station } from "../../domain/station";
 import { httpClient } from "../httpClient";
 

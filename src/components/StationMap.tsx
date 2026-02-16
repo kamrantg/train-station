@@ -14,17 +14,11 @@ interface StationMapProps {
   selectedStationId: number | null;
 }
 
-// Germany bounds - restrict panning to these boundaries
-const GERMANY_BOUNDS = new LatLngBounds(
-  [47.27, 5.87], // Southwest corner (lat, lng)
-  [55.06, 15.04], // Northeast corner (lat, lng)
-);
+const GERMANY_BOUNDS = new LatLngBounds([47.27, 5.87], [55.06, 15.04]);
 
-// Germany's approximate center
 const GERMANY_CENTER: [number, number] = [51.1657, 10.4515];
 const DEFAULT_ZOOM = 6;
 
-// Custom icon for markers
 const createIcon = (isSelected: boolean) => {
   return new Icon({
     iconUrl: isSelected
@@ -39,7 +33,6 @@ const createIcon = (isSelected: boolean) => {
   });
 };
 
-// Map inner component to handle imperative methods
 const MapContent = forwardRef<
   MapHandle,
   StationMapProps & { onMapReady?: () => void }
@@ -56,13 +49,10 @@ const MapContent = forwardRef<
   }));
 
   useEffect(() => {
-    // Enable wheel scroll zoom
     map.scrollWheelZoom.enable();
 
-    // Restrict panning to Germany bounds
     map.setMaxBounds(GERMANY_BOUNDS);
 
-    // Keep map within bounds on drag
     const onDrag = () => {
       if (!GERMANY_BOUNDS.contains(map.getCenter())) {
         map.panInsideBounds(GERMANY_BOUNDS, { animate: true });
