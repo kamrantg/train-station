@@ -12,7 +12,6 @@ export const App = () => {
     immediately: true,
   });
 
-  // Initialize city filter from URL search params
   const [cityFilter, setCityFilter] = useState(() => {
     const params = new URLSearchParams(window.location.search);
     return params.get("city") || "";
@@ -25,7 +24,6 @@ export const App = () => {
   const mapRef = useRef<MapHandle>(null);
   const stationsListRef = useRef<HTMLDivElement>(null);
 
-  // Update URL with city filter
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (cityFilter) {
@@ -47,7 +45,6 @@ export const App = () => {
 
   const handleStationSelect = useCallback((station: Station) => {
     setSelectedStationId(station.id);
-    // Trigger map to zoom to this station
     mapRef.current?.zoomToStation(station);
   }, []);
 
@@ -58,7 +55,6 @@ export const App = () => {
 
   const handleMapMarkerClick = useCallback((station: Station) => {
     setSelectedStationId(station.id);
-    // Scroll sidebar to this station after a brief delay
     setTimeout(() => {
       const elem = stationsListRef.current?.querySelector(
         `[data-station-id="${station.id}"]`,
@@ -103,7 +99,6 @@ export const App = () => {
 
   return (
     <div className="w-full h-screen flex flex-col bg-linear-to-br from-slate-900 via-slate-800 to-slate-900">
-      {/* Header */}
       <header className="bg-linear-to-r from-slate-900 to-slate-800 text-white shadow-2xl p-6 border-b border-slate-700">
         <h1 className="text-3xl font-bold text-amber-400">
           🚆 German Train Stations
@@ -113,9 +108,7 @@ export const App = () => {
         </p>
       </header>
 
-      {/* Main Content */}
       <div className="flex-1 overflow-hidden flex flex-col lg:flex-row gap-4 p-4">
-        {/* Left Sidebar */}
         <div className="w-full lg:w-96 flex flex-col gap-4 overflow-hidden">
           <CityFilter value={cityFilter} onChange={handleCityFilterChange} />
           <div className="flex-1 overflow-hidden" ref={stationsListRef}>
@@ -127,7 +120,6 @@ export const App = () => {
           </div>
         </div>
 
-        {/* Map */}
         <div className="flex-1 overflow-hidden">
           <StationMap
             ref={mapRef}
@@ -138,7 +130,6 @@ export const App = () => {
         </div>
       </div>
 
-      {/* Footer */}
       <footer className="bg-slate-800 border-t border-slate-700 p-4 text-center text-slate-400 text-sm">
         <p>
           Showing{" "}

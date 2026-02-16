@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   train-station:
     build:
@@ -7,7 +5,7 @@ services:
       dockerfile: Dockerfile
     container_name: train-station
     ports:
-      - "3000:3000"
+      - "7777:7777"
     environment:
       - NODE_ENV=production
     restart: unless-stopped
@@ -19,14 +17,13 @@ services:
           "--quiet",
           "--tries=1",
           "--spider",
-          "http://localhost:3000/",
+          "http://localhost:7777/",
         ]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 5s
     labels:
-      # Labels for nginx-proxy-manager (adjust as needed)
       com.centurylinklabs.watchtower: "true"
     networks:
       - train-network

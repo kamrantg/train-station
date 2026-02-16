@@ -1,40 +1,28 @@
-# Build stage
 FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-# Install pnpm
 RUN npm install -g pnpm
 
-# Copy package files
 COPY package.json pnpm-lock.yaml ./
 
-# Install dependencies
 RUN pnpm install --frozen-lockfile
 
-# Copy source code
 COPY . .
 
-# Build the app
 RUN pnpm run build
 
-# Production stage
 FROM node:20-alpine
 
 WORKDIR /app
 
-# Install pnpm and http-server for serving static files
 RUN npm install -g pnpm http-server
 
-# Copy built files from builder
 COPY --from=builder /app/dist ./dist
 
-# Expose port
-EXPOSE 3000
+EXPOSE 7777
 
-# Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD node -e "require('http').get('http://localhost:3000', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"
+  CMD node -e "require('http').get('http://localhost:7777', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"
 
-# Start server
-CMD ["http-server", "dist", "-p", "3000", "-c-1"]
+CMD ["http-server", "dist", "-p", "7777", "-c-1"]
