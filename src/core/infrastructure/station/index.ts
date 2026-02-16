@@ -8,7 +8,10 @@ const STATION_ENDPOINTS = {
 };
 
 export class StationRepository {
-  getStations(): Promise<Station[]> {
-    return httpClient.get(STATION_ENDPOINTS.GET_STATIONS);
+  async getStations(): Promise<Station[]> {
+    const response = await httpClient.get<Station[]>(
+      STATION_ENDPOINTS.GET_STATIONS,
+    );
+    return response.data;
   }
 }
