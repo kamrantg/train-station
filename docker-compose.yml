@@ -27,7 +27,10 @@ services:
       com.centurylinklabs.watchtower: "true"
     networks:
       - train-network
+      - nginx-proxy-manager_default
 
 networks:
+  nginx-proxy-manager_default:
+    external: true
   train-network:
     driver: bridge
