@@ -25,6 +25,7 @@ export const useStations = ({
     try {
       const response = await getStationsUseCase.execute();
       setStations(response);
+      setError(null);
     } catch (err) {
       setError(err as Error);
     } finally {
